@@ -167,7 +167,7 @@ h1 .thin{color:var(--ink-2);font-weight:700}
   position:sticky;
   top:0;
   z-index:30;
-  display:flex;gap:4px;
+  display:flex;gap:3px;
   margin:12px -14px 0;
   padding:calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
   background:var(--bg);
@@ -180,12 +180,13 @@ h1 .thin{color:var(--ink-2);font-weight:700}
 .tabs.is-stuck{border-bottom-color:var(--line)}
 .tab{
   flex:1 1 0;
+  min-width:0;
   appearance:none;
   border:1px solid transparent;
   background:var(--surface);
   color:var(--ink-2);
   border-radius:12px;
-  padding:9px 4px;
+  padding:9px 3px;
   font-size:12.5px;
   font-weight:700;
   letter-spacing:-.02em;
@@ -431,7 +432,22 @@ select.fld-in{
 .sms-grid .fld.is-wide{grid-column:1 / -1}
 .sms-grid .fld-in{min-height:42px}
 
+/* 0507 안심번호 — 문자 발송 불가 안내 */
+.sms-warn{margin-top:10px;background:var(--dead-soft);border:1px solid rgba(220,75,54,.18);border-radius:14px;padding:10px 12px}
+.sms-warn-t{margin:0;font-size:12.5px;font-weight:800;line-height:1.45;color:var(--dead);letter-spacing:-.02em;word-break:keep-all}
+.sms-warn-sub{margin:4px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all}
+.sms-call{background:var(--p-pb);color:var(--surface);box-shadow:0 4px 14px rgba(44,132,89,.26)}
+[hidden]{display:none !important}
+
+/* 4개 탭이 모바일 한 줄에 들어가도록 */
+@media (max-width:430px){
+  .tab{font-size:11.5px;padding:9px 2px;gap:3px;letter-spacing:-.03em}
+  .tab .dot{display:none}
+  .tab .tab-count{font-size:9.5px;padding:1px 4px}
+}
 @media (max-width:359px){
+  .tab{font-size:11px;padding:9px 1px}
+  .tab .tab-count{font-size:9px;padding:1px 3px}
   h1{font-size:21px}
   .today-pill{font-size:10.5px;padding:4px 8px}
   .hero{padding:15px 14px 14px}
@@ -496,10 +512,11 @@ select.fld-in{
     <button type="button" class="tab is-active" data-filter="all" role="tab" aria-selected="true">전체 달력</button>
     <button type="button" class="tab" data-filter="red" role="tab" aria-selected="false"><i class="dot dot-dead"></i>당첨 마감 <span class="tab-count" id="tabRedCount">7</span></button>
     <button type="button" class="tab" data-filter="blue" role="tab" aria-selected="false"><i class="dot dot-ann"></i>발표 대기 <span class="tab-count" id="tabBlueCount">38</span></button>
+    <button type="button" class="tab" data-filter="sms" role="tab" aria-selected="false" aria-controls="smsSender">문자 보내기</button>
   </nav>
 
   <main>
-    <section class="sms" id="smsSender" aria-labelledby="smsTitle">
+    <section class="sms" id="smsSender" aria-labelledby="smsTitle" hidden>
       <div class="sms-head">
         <h2 class="sms-title" id="smsTitle"><span aria-hidden="true">📩</span>예약 문자 보내기</h2>
         <span class="sms-tag">날짜·시간만</span>
@@ -525,12 +542,18 @@ select.fld-in{
       </div>
       <p class="sms-hint" id="smsHint"></p>
 
+      <div class="sms-warn" id="smsWarn" hidden>
+        <p class="sms-warn-t"><span aria-hidden="true">📵</span> 0507 안심번호는 문자 발송이 안 돼 전화 예약이 필요해요</p>
+        <p class="sms-warn-sub" id="smsWarnSub"></p>
+      </div>
+
       <div class="sms-prev">
         <div class="sms-prev-l">보낼 문구</div>
         <div class="sms-prev-t is-empty" id="smsPreview">방문 날짜와 시간을 넣으면 문구가 완성돼요.</div>
       </div>
 
       <div class="sms-acts">
+        <a class="sms-btn sms-call" id="smsCall" role="button" aria-label="매장에 전화 걸기" hidden>📞 전화 걸기</a>
         <a class="sms-btn sms-send" id="smsSend" role="button" aria-disabled="true" aria-label="문자 앱에서 보내기">📨 문자 앱에서 보내기</a>
         <button type="button" class="sms-btn sms-copy" id="smsCopy"><span id="smsCopyLabel">문구 복사</span></button>
       </div>
@@ -548,7 +571,7 @@ select.fld-in{
       </details>
     </section>
 
-    <div class="months">
+    <div class="months" id="monthsWrap">
       <section class="cal-card" id="cal-2026-11">
         <div class="cal-head">
           <div>
@@ -1050,7 +1073,7 @@ select.fld-in{
   /* ---------------- filter list ---------------- */
   function renderFilterList() {
     var box = nEl('filterList');
-    if (filter === 'all') {
+    if (filter === 'all' || filter === 'sms') {
       box.hidden = true;
       box.innerHTML = '';
       return;
@@ -1087,11 +1110,20 @@ select.fld-in{
     }
   }
 
+  /* 탭별로 달력 / 문자 보내기 화면을 갈라 보여줌 */
+  function applyView() {
+    var smsOn = filter === 'sms';
+    nEl('smsSender').hidden = !smsOn;
+    nEl('monthsWrap').hidden = smsOn;
+    if (smsOn) nEl('filterList').hidden = true;
+  }
+
   function renderAll() {
     renderSummary();
     renderMonths();
     renderFilterList();
     updateTabs();
+    applyView();
   }
 
   /* ---------------- events ---------------- */
@@ -1179,6 +1211,9 @@ select.fld-in{
   var smsPhoneEl = nEl('smsPhone');
   var smsPartyEl = nEl('smsParty');
   var smsNameEl = nEl('smsName');
+  var smsWarnEl = nEl('smsWarn');
+  var smsWarnSubEl = nEl('smsWarnSub');
+  var smsCallEl = nEl('smsCall');
   var smsText = '';
   var smsTimer = null;
 
@@ -1263,6 +1298,20 @@ select.fld-in{
     if (!ready) smsNote('', '');
     else if (!phone) smsNote('매장 전화번호가 비어 있어요. 아래 "보내는 정보"에서 넣어 주세요.', 'err');
     else smsNote('', '');
+
+    /* 0507 안심번호는 문자 발송이 안 되므로 전화 걸기로 안내 */
+    var safeNum = phone.indexOf('0507') === 0;
+    smsWarnEl.hidden = !safeNum;
+    smsCallEl.hidden = !safeNum;
+    smsSendEl.hidden = safeNum;
+    if (safeNum) {
+      var shown = (smsPhoneEl.value || '').trim() || phone;
+      smsCallEl.setAttribute('href', 'tel:' + phone);
+      smsCallEl.setAttribute('aria-label', '매장에 전화 걸기 (' + shown + ')');
+      smsWarnSubEl.textContent = '매장 번호 ' + shown + '로 전화해 예약해 주세요. 문구는 복사해 두면 통화할 때 그대로 읽으면 돼요.';
+    } else {
+      smsCallEl.removeAttribute('href');
+    }
   }
 
   function smsPick(val, jump) {
@@ -1377,13 +1426,16 @@ select.fld-in{
     el.addEventListener('change', renderSms);
   });
 
-  /* 당첨 매장 카드의 '문자 예약' 버튼 → 이 칸에 세팅 */
+  /* 당첨 매장 카드의 '문자 예약' 버튼 → 문자 보내기 탭으로 넘어가며 세팅 */
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-sms]') : null;
     if (!btn) return;
     e.preventDefault();
     var idx = btn.getAttribute('data-sms');
+    filter = 'sms';
+    selected = null;
     smsStoreEl.value = idx;
+    renderAll();
     smsPick(idx, true);
   });
 
