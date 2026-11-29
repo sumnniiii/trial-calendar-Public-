@@ -366,6 +366,71 @@ h1 .thin{color:var(--ink-2);font-weight:700}
 .foot .tip{display:flex;gap:6px;align-items:flex-start;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-top:10px;font-size:11px}
 .foot .meta{color:var(--ink-3);font-variant-numeric:tabular-nums;opacity:.85}
 
+/* ---------- 예약 문자 보내기 ---------- */
+.sms{
+  margin-top:14px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:15px 13px 13px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:calc(64px + env(safe-area-inset-top, 0px));
+}
+.sms-head{display:flex;align-items:center;gap:8px;padding:0 2px}
+.sms-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+.sms-tag{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 8px;letter-spacing:-.01em;white-space:nowrap}
+.sms-sub{margin:5px 2px 10px;font-size:11.5px;color:var(--ink-3);letter-spacing:-.01em;line-height:1.45;word-break:keep-all}
+.fld{display:block;min-width:0}
+.fld-l{display:block;font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em;margin:0 0 4px 2px}
+.fld-in{
+  display:block;width:100%;min-width:0;margin:0;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:0 11px;
+  min-height:46px;
+  font:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;
+  color:var(--ink);
+  -webkit-appearance:none;appearance:none;
+}
+.fld-in:focus{outline:none;border-color:var(--accent-fill);box-shadow:0 0 0 3px var(--accent-soft);background:var(--surface)}
+select.fld-in{
+  padding-right:28px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;
+  background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;
+}
+.sms-when{display:grid;grid-template-columns:1.1fr 1fr;gap:8px;margin-top:10px}
+.sms-hint{margin:8px 2px 0;font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em;line-height:1.45;word-break:keep-all;min-height:15px}
+.sms-prev{margin-top:11px;background:var(--accent-soft);border-radius:14px;padding:11px 12px 12px}
+.sms-prev-l{font-size:10px;font-weight:800;color:var(--accent);letter-spacing:-.01em;margin-bottom:5px}
+.sms-prev-t{font-size:12.5px;line-height:1.62;color:var(--ink);white-space:pre-wrap;word-break:keep-all;-webkit-user-select:text;user-select:text}
+.sms-prev-t.is-empty{color:var(--ink-3);font-weight:600}
+.sms-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.sms-btn{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:46px;border-radius:13px;border:1px solid transparent;
+  font-size:13.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+  transition:transform .1s ease,background .15s ease,box-shadow .15s ease;
+}
+.sms-btn:active{transform:scale(.98)}
+.sms-send{background:var(--accent-fill);color:var(--on-accent);box-shadow:0 4px 14px rgba(91,79,214,.28)}
+.sms-send[aria-disabled="true"]{background:var(--surface-3);color:var(--ink-3);box-shadow:none;cursor:default}
+.sms-copy{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.sms-copy.is-done{background:#2C8459;border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(44,132,89,.24)}
+.sms-msg{margin:7px 2px 0;font-size:11px;color:var(--ink-3);min-height:15px;letter-spacing:-.01em;line-height:1.4}
+.sms-msg.is-ok{color:var(--p-pb)}
+.sms-msg.is-err{color:var(--dead)}
+.sms-more{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+.sms-more summary{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;cursor:pointer;list-style:none}
+.sms-more summary::-webkit-details-marker{display:none}
+.sms-more summary::after{content:"▾";margin-left:auto;font-size:10px;color:var(--ink-3)}
+.sms-more[open] summary::after{content:"▴"}
+.sms-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.sms-grid .fld.is-wide{grid-column:1 / -1}
+.sms-grid .fld-in{min-height:42px}
+
 @media (max-width:359px){
   h1{font-size:21px}
   .today-pill{font-size:10.5px;padding:4px 8px}
@@ -434,6 +499,55 @@ h1 .thin{color:var(--ink-2);font-weight:700}
   </nav>
 
   <main>
+    <section class="sms" id="smsSender" aria-labelledby="smsTitle">
+      <div class="sms-head">
+        <h2 class="sms-title" id="smsTitle"><span aria-hidden="true">📩</span>예약 문자 보내기</h2>
+        <span class="sms-tag">날짜·시간만</span>
+      </div>
+      <p class="sms-sub">매장만 고르고 날짜·시간을 넣으면 사이트·닉네임·전화번호·인원은 알아서 채워져요.</p>
+
+      <label class="fld">
+        <span class="fld-l">어느 매장에 보낼까요?</span>
+        <select class="fld-in" id="smsStore">
+          <option value="">매장을 골라주세요</option>
+        </select>
+      </label>
+
+      <div class="sms-when">
+        <label class="fld">
+          <span class="fld-l">방문 날짜</span>
+          <input class="fld-in" type="date" id="smsDate">
+        </label>
+        <label class="fld">
+          <span class="fld-l">시간</span>
+          <input class="fld-in" type="time" id="smsTime" step="300" value="18:30">
+        </label>
+      </div>
+      <p class="sms-hint" id="smsHint"></p>
+
+      <div class="sms-prev">
+        <div class="sms-prev-l">보낼 문구</div>
+        <div class="sms-prev-t is-empty" id="smsPreview">방문 날짜와 시간을 넣으면 문구가 완성돼요.</div>
+      </div>
+
+      <div class="sms-acts">
+        <a class="sms-btn sms-send" id="smsSend" role="button" aria-disabled="true">📨 문자 앱에서 보내기</a>
+        <button type="button" class="sms-btn sms-copy" id="smsCopy"><span id="smsCopyLabel">문구 복사</span></button>
+      </div>
+      <p class="sms-msg" id="smsMsg" role="status" aria-live="polite"></p>
+
+      <details class="sms-more">
+        <summary>보내는 정보 바꾸기 (사이트·닉네임·번호·인원)</summary>
+        <div class="sms-grid">
+          <label class="fld"><span class="fld-l">사이트(플랫폼)</span><select class="fld-in" id="smsPlat"></select></label>
+          <label class="fld"><span class="fld-l">닉네임</span><input class="fld-in" type="text" id="smsNick" autocomplete="off" spellcheck="false"></label>
+          <label class="fld is-wide"><span class="fld-l">매장 전화번호</span><input class="fld-in" type="tel" id="smsPhone" inputmode="tel" autocomplete="off" placeholder="010-0000-0000"></label>
+          <label class="fld"><span class="fld-l">인원</span><input class="fld-in" type="number" id="smsParty" inputmode="numeric" min="1" max="9" step="1" value="2"></label>
+          <label class="fld"><span class="fld-l">매장 이름</span><input class="fld-in" type="text" id="smsName" autocomplete="off" placeholder="비우면 생략"></label>
+        </div>
+      </details>
+    </section>
+
     <div class="months">
       <section class="cal-card" id="cal-2026-11">
         <div class="cal-head">
@@ -847,9 +961,8 @@ h1 .thin{color:var(--ink-2);font-weight:700}
     var phoneLinks = d.phones.map(function (p) {
       return '<a href="tel:' + digits(p) + '">' + p + '</a>';
     }).join(' · ');
-    var contactBtn = d.smsOnly
-      ? '<a class="btn btn-ghost" href="sms:' + digits(d.phones[0]) + '">문자 보내기</a>'
-      : '<a class="btn btn-ghost" href="tel:' + digits(d.phones[0]) + '">전화 걸기</a>';
+    var contactBtn = '<button type="button" class="btn btn-ghost" data-sms="' +
+      DATA.deadlines.indexOf(d) + '">📩 문자 예약</button>';
     return '<article class="dead">' +
       '<div class="dead-head">' +
         '<span class="dead-emoji" aria-hidden="true">' + d.emoji + '</span>' +
@@ -1039,6 +1152,251 @@ h1 .thin{color:var(--ink-2);font-weight:700}
     tabs.classList.toggle('is-stuck', stuck);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------------- 예약 문자 보내기 ---------------- */
+  /* 플랫폼별로 수민님이 실제 등록해 둔 닉네임 */
+  var SMS_PLAT = [
+    ['디너의여왕', '나숨'],
+    ['강남맛집', '나숨'],
+    ['포블로그', 'msssrx7372'],
+    ['리뷰노트', '나숨'],
+    ['레뷰', '나숨'],
+    ['서울오빠', '나숨']
+  ];
+
+  var smsSection = nEl('smsSender');
+  var smsStoreEl = nEl('smsStore');
+  var smsDateEl = nEl('smsDate');
+  var smsTimeEl = nEl('smsTime');
+  var smsHintEl = nEl('smsHint');
+  var smsPreviewEl = nEl('smsPreview');
+  var smsSendEl = nEl('smsSend');
+  var smsCopyEl = nEl('smsCopy');
+  var smsCopyLabel = nEl('smsCopyLabel');
+  var smsMsgEl = nEl('smsMsg');
+  var smsPlatEl = nEl('smsPlat');
+  var smsNickEl = nEl('smsNick');
+  var smsPhoneEl = nEl('smsPhone');
+  var smsPartyEl = nEl('smsParty');
+  var smsNameEl = nEl('smsName');
+  var smsText = '';
+  var smsTimer = null;
+
+  smsPlatEl.innerHTML = SMS_PLAT.map(function (p) {
+    return '<option value="' + p[0] + '">' + p[0] + '</option>';
+  }).join('');
+
+  smsStoreEl.innerHTML = '<option value="">매장을 골라주세요</option>' +
+    DATA.deadlines.map(function (d, i) {
+      return '<option value="' + i + '">' + d.name + ' · ' + d.platform + ' (' + dday(d.date) + ')</option>';
+    }).join('') +
+    '<option value="custom">직접 입력 (다른 매장)</option>';
+
+  smsDateEl.min = keyOf(today);
+
+  function smsNote(text, kind) {
+    smsMsgEl.textContent = text || '';
+    smsMsgEl.className = 'sms-msg' + (kind ? ' is-' + kind : '');
+  }
+
+  function smsNickOf(plat) {
+    for (var i = 0; i < SMS_PLAT.length; i++) {
+      if (SMS_PLAT[i][0] === plat) return SMS_PLAT[i][1];
+    }
+    return '나숨';
+  }
+
+  function smsMonthDay(v) {
+    if (!v) return '';
+    var p = v.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return Number(p[1]) + '월 ' + Number(p[2]) + '일(' + WD[d.getDay()] + ')';
+  }
+
+  function smsClock(v) {
+    if (!v) return '';
+    var p = v.split(':');
+    var h = Number(p[0]), mi = Number(p[1] || 0);
+    var h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return (h < 12 ? '오전 ' : '오후 ') + h12 + '시' + (mi ? ' ' + mi + '분' : '');
+  }
+
+  function smsIsIOS() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  }
+
+  function renderSms() {
+    var plat = smsPlatEl.value || '디너의여왕';
+    var nick = (smsNickEl.value || '').trim() || smsNickOf(plat);
+    var store = (smsNameEl.value || '').trim().replace(/\s+\d+차$/, '');
+    var party = (smsPartyEl.value || '2').trim() || '2';
+    var dateL = smsMonthDay(smsDateEl.value);
+    var timeL = smsClock(smsTimeEl.value);
+    var phone = digits(smsPhoneEl.value || '');
+    var ready = !!(dateL && timeL);
+
+    if (ready) {
+      smsText = '안녕하세요! ' + plat + ' 통해 ' + (store ? store + ' ' : '') +
+        '체험단에 당첨된 ' + nick + '(권수민) 블로거입니다.\n' +
+        dateL + ' ' + timeL + ', ' + party + '명 방문 예약 가능할까요?\n' +
+        '확인 부탁드립니다 감사합니다!';
+    } else {
+      smsText = '';
+    }
+    smsPreviewEl.textContent = smsText || '방문 날짜와 시간을 넣으면 문구가 완성돼요.';
+    smsPreviewEl.classList.toggle('is-empty', !ready);
+
+    var href = (phone && smsText)
+      ? 'sms:' + phone + (smsIsIOS() ? '&body=' : '?body=') + encodeURIComponent(smsText)
+      : '';
+    if (href) {
+      smsSendEl.setAttribute('href', href);
+      smsSendEl.removeAttribute('aria-disabled');
+    } else {
+      smsSendEl.removeAttribute('href');
+      smsSendEl.setAttribute('aria-disabled', 'true');
+    }
+
+    if (!ready) smsNote('', '');
+    else if (!phone) smsNote('매장 전화번호가 비어 있어요. 아래 "보내는 정보"에서 넣어 주세요.', 'err');
+    else smsNote('', '');
+  }
+
+  function smsPick(val, jump) {
+    if (val === '' || val === 'custom' || val === null) {
+      smsNameEl.value = '';
+      smsPhoneEl.value = '';
+      smsPartyEl.value = '2';
+      smsDateEl.removeAttribute('max');
+      smsHintEl.textContent = (val === '')
+        ? '매장을 고르면 사이트·닉네임·전화번호가 채워져요.'
+        : '매장 이름·전화번호는 "보내는 정보"에서 직접 넣어 주세요.';
+      renderSms();
+    } else {
+      var d = DATA.deadlines[Number(val)];
+      if (!d) return;
+      smsNameEl.value = d.name;
+      smsPlatEl.value = d.platform;
+      if (!smsPlatEl.value) smsPlatEl.value = '디너의여왕';
+      smsNickEl.value = smsNickOf(smsPlatEl.value);
+      smsPhoneEl.value = (d.phones && d.phones[0]) ? d.phones[0] : '';
+      smsPartyEl.value = '2';
+      smsDateEl.max = d.date;
+
+      var deadline = parseKey(d.date);
+      var cur = smsDateEl.value ? parseKey(smsDateEl.value) : null;
+      if (!cur || cur > deadline) {
+        var sug = new Date(deadline.getTime() - 2 * DAY_MS);
+        if (sug < today) sug = today;
+        smsDateEl.value = keyOf(sug);
+      }
+      if (!smsTimeEl.value) smsTimeEl.value = '18:30';
+
+      smsHintEl.textContent = '리뷰 마감 ' + shortLabel(d.date) + ' · ' +
+        (d.smsOnly ? '문자로만 예약받는 곳' : '전화·문자 모두 가능') +
+        ' · 보통 방문 2~3일 전 예약';
+      renderSms();
+    }
+
+    if (jump) {
+      smsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function smsCopied(ok) {
+    if (ok) {
+      smsCopyEl.classList.add('is-done');
+      smsCopyLabel.textContent = '복사됨 ✓';
+      smsNote('복사했어요. 문자 앱에 붙여넣기만 하면 돼요.', 'ok');
+      if (smsTimer) window.clearTimeout(smsTimer);
+      smsTimer = window.setTimeout(function () {
+        smsCopyEl.classList.remove('is-done');
+        smsCopyLabel.textContent = '문구 복사';
+        smsNote('', '');
+      }, 2200);
+    } else {
+      smsNote('자동 복사가 안 됐어요. 문구를 길게 눌러 직접 복사해 주세요.', 'err');
+    }
+  }
+
+  function smsFallbackCopy() {
+    var ok = false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(smsPreviewEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ok = document.execCommand('copy');
+      sel.removeAllRanges();
+    } catch (e) { ok = false; }
+    return ok;
+  }
+
+  smsCopyEl.addEventListener('click', function () {
+    if (!smsText) {
+      smsNote('방문 날짜와 시간을 먼저 넣어 주세요.', 'err');
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(smsText).then(function () { smsCopied(true); }, function () {
+        smsCopied(smsFallbackCopy());
+      });
+    } else {
+      smsCopied(smsFallbackCopy());
+    }
+  });
+
+  smsSendEl.addEventListener('click', function (e) {
+    if (!smsSendEl.getAttribute('href')) {
+      e.preventDefault();
+      smsNote(smsText ? '매장 전화번호를 먼저 넣어 주세요.' : '방문 날짜와 시간을 먼저 넣어 주세요.', 'err');
+    }
+  });
+
+  smsStoreEl.addEventListener('change', function () { smsPick(smsStoreEl.value, false); });
+
+  smsPlatEl.addEventListener('change', function () {
+    var cur = (smsNickEl.value || '').trim();
+    var auto = !cur;
+    for (var i = 0; i < SMS_PLAT.length; i++) {
+      if (SMS_PLAT[i][1] === cur) auto = true;
+    }
+    if (auto) smsNickEl.value = smsNickOf(smsPlatEl.value);
+    renderSms();
+  });
+
+  [smsDateEl, smsTimeEl, smsNickEl, smsPhoneEl, smsPartyEl, smsNameEl].forEach(function (el) {
+    el.addEventListener('input', renderSms);
+    el.addEventListener('change', renderSms);
+  });
+
+  /* 당첨 매장 카드의 '문자 예약' 버튼 → 이 칸에 세팅 */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-sms]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var idx = btn.getAttribute('data-sms');
+    smsStoreEl.value = idx;
+    smsPick(idx, true);
+  });
+
+  /* 기본값: 가장 급한 당첨 매장 + 3일 뒤 18:30 */
+  var smsInitDate = new Date(today.getTime() + 3 * DAY_MS);
+  smsDateEl.value = keyOf(smsInitDate);
+  if (DATA.deadlines.length) {
+    var first = DATA.deadlines[0];
+    if (smsInitDate > parseKey(first.date)) {
+      smsDateEl.value = keyOf(new Date(parseKey(first.date).getTime() - 2 * DAY_MS));
+    }
+    smsStoreEl.value = '0';
+    smsPick('0', false);
+  } else {
+    renderSms();
+  }
 
   renderAll();
   onScroll();
