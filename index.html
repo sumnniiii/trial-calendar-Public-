@@ -531,7 +531,7 @@ select.fld-in{
       </div>
 
       <div class="sms-acts">
-        <a class="sms-btn sms-send" id="smsSend" role="button" aria-disabled="true">📨 문자 앱에서 보내기</a>
+        <a class="sms-btn sms-send" id="smsSend" role="button" aria-disabled="true" aria-label="문자 앱에서 보내기">📨 문자 앱에서 보내기</a>
         <button type="button" class="sms-btn sms-copy" id="smsCopy"><span id="smsCopyLabel">문구 복사</span></button>
       </div>
       <p class="sms-msg" id="smsMsg" role="status" aria-live="polite"></p>
@@ -1297,6 +1297,7 @@ select.fld-in{
 
       smsHintEl.textContent = '리뷰 마감 ' + shortLabel(d.date) + ' · ' +
         (d.smsOnly ? '문자로만 예약받는 곳' : '전화·문자 모두 가능') +
+        (smsPhoneEl.value ? ' ' + smsPhoneEl.value : '') +
         ' · 보통 방문 2~3일 전 예약';
       renderSms();
     }
