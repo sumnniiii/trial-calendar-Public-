@@ -1297,7 +1297,7 @@ select.fld-in{
 
       smsHintEl.textContent = '리뷰 마감 ' + shortLabel(d.date) + ' · ' +
         (d.smsOnly ? '문자로만 예약받는 곳' : '전화·문자 모두 가능') +
-        (smsPhoneEl.value ? ' ' + smsPhoneEl.value : '') +
+        (smsPhoneEl.value ? ' · ' + smsPhoneEl.value : '') +
         ' · 보통 방문 2~3일 전 예약';
       renderSms();
     }
