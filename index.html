@@ -1355,7 +1355,9 @@ select.fld-in{
     if (!smsSendEl.getAttribute('href')) {
       e.preventDefault();
       smsNote(smsText ? '매장 전화번호를 먼저 넣어 주세요.' : '방문 날짜와 시간을 먼저 넣어 주세요.', 'err');
+      return;
     }
+    smsNote('문자 앱이 열리면 전송만 누르면 돼요.', 'ok');
   });
 
   smsStoreEl.addEventListener('change', function () { smsPick(smsStoreEl.value, false); });
