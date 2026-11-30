@@ -898,16 +898,16 @@ select.fld-in{
     if (!v) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
     var sameDay = list.filter(function (x) { return x.date === v.date; });
-    var sub = [];
+    var lines = [];
     if (sameDay.length > 1) {
-      sub.push('같은 날 ' + sameDay.slice(1).map(function (x) {
+      lines.push('같은 날 ' + sameDay.slice(1).map(function (x) {
         return x.emoji + ' ' + x.time + ' ' + x.name;
       }).join(' · '));
     }
-    if (v.note) sub.push(v.note);
+    if (v.note) lines.push(v.note);
     el.innerHTML = '<span class="hv-emoji" aria-hidden="true">' + v.emoji + '</span>' +
       '<span><b>' + (diffFromToday(v.date) === 0 ? '오늘 ' : '') + shortLabel(v.date) + ' ' + v.time + ' ' + v.name + '</b> 방문 예약 확정 · ' + v.party +
-      (sub.length ? '<small>' + sub.join('<br>') + '</small>' : '') + '</span>';
+      lines.map(function (t) { return '<small>' + t + '</small>'; }).join('') + '</span>';
   }
 
   function renderSummary() {
