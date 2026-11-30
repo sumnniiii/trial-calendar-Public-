@@ -135,6 +135,10 @@ h1 .thin{color:var(--ink-2);font-weight:700}
   white-space:nowrap;
 }
 .hero-sub{margin:7px 0 0;font-size:13px;color:var(--ink-2);letter-spacing:-.01em}
+.hero-visit{position:relative;display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--line);font-size:12.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.hero-visit .hv-emoji{font-size:16px;line-height:1.25;flex:0 0 auto}
+.hero-visit b{font-weight:800}
+.hero-visit small{display:block;margin-top:3px;font-size:11px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em}
 
 /* ---------- summary ---------- */
 .summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
@@ -255,9 +259,11 @@ h1 .thin{color:var(--ink-2);font-weight:700}
 .b i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.85}
 .b-ann{background:var(--ann-soft);color:var(--ann)}
 .b-dead{background:var(--dead-soft);color:var(--dead)}
+.b-visit{background:var(--accent-soft);color:var(--accent);font-weight:800}
 .cell.has-ann{background:var(--ann-soft)}
 .cell.has-dead{background:var(--dead-soft)}
 .cell.has-ann.has-dead{background:linear-gradient(140deg,var(--ann-soft) 0 50%,var(--dead-soft) 50% 100%)}
+.cell.has-visit{box-shadow:inset 0 0 0 1.5px var(--accent)}
 .cell:not(.is-out):active{transform:scale(.94)}
 .cell.is-today{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
 .cell.is-today .num{color:var(--accent)}
@@ -482,7 +488,8 @@ select.fld-in{
       <h1>숨 <span class="thin">체험단 달력</span></h1>
       <span class="today-pill" id="todayPill">오늘</span>
     </div>
-    <p class="hero-sub">발표 확인일과 리뷰 마감을 한 화면에 모았어요. 날짜를 눌러보세요.</p>
+    <p class="hero-sub">발표 확인일과 리뷰 마감, 방문 예약을 한 화면에 모았어요. 날짜를 눌러보세요.</p>
+    <p class="hero-visit" id="heroVisit" hidden></p>
   </header>
 
   <section class="summary" aria-label="요약">
@@ -578,7 +585,7 @@ select.fld-in{
             <h2><span class="m-num">11</span>월 <span class="m-year">2026</span></h2>
             <p class="cal-sub" id="sub-2026-11">-</p>
           </div>
-          <div class="legend"><span><i class="dot dot-ann"></i>발표</span><span><i class="dot dot-dead"></i>마감</span></div>
+          <div class="legend"><span><i class="dot dot-ann"></i>발표</span><span><i class="dot dot-dead"></i>마감</span><span><i class="dot dot-accent"></i>방문</span></div>
         </div>
         <div class="weekdays" aria-hidden="true">
           <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
@@ -593,7 +600,7 @@ select.fld-in{
             <h2><span class="m-num">12</span>월 <span class="m-year">2026</span></h2>
             <p class="cal-sub" id="sub-2026-12">-</p>
           </div>
-          <div class="legend"><span><i class="dot dot-ann"></i>발표</span><span><i class="dot dot-dead"></i>마감</span></div>
+          <div class="legend"><span><i class="dot dot-ann"></i>발표</span><span><i class="dot dot-dead"></i>마감</span><span><i class="dot dot-accent"></i>방문</span></div>
         </div>
         <div class="weekdays" aria-hidden="true">
           <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
@@ -606,6 +613,7 @@ select.fld-in{
     <section class="filter-list" id="filterList" hidden></section>
 
     <footer class="foot">
+      <p>11/30 14:05 교동전선생 여의도에스트래뉴점 방문 예약을 매장과 통화해 확정했어요 — <b>12/1(화) 17:30, 2명</b>. 체험 가능 시간(17:00~19:00) 안이고 메뉴는 간장새우·한돈수육·문어초회·통삼겹김치찜 중 택1이에요. 리뷰 마감은 12/11(금)이고, 12/1 달력 칸과 당첨 카드에 방문 예약으로 표시해 뒀어요.</p>
       <p>발표 결과는 플랫폼 사정에 따라 늦게 올라올 수 있어요. 당일 결과가 없으면 다음 확인 시각에 다시 봐주세요.</p>
       <p>🏨 경주 여행(12/5~12/7) 숙박 체험단 12곳을 모았어요. 이미 신청해 둔 9곳(유유자적·원화루·스테이 청명·옥스·체스터톤스·35mm 펜션·레뷰174·하유저택·단비하루)에 수민님이 직접 신청한 독채 풀빌라 2곳(소월스테이·스테이 라비안, 발표 12/02)과 글램핑 1곳(경주 글램핑 플레이스씨, 발표 12/01)을 더했어요. 발표는 11/30 → 12/01 → 12/02 → 12/03 → 12/05 순서라 12/3까지 결과가 나오면 12/6(일) 1박은 해결돼요. 토요일(12/5) 밤 체크인을 받는 숙박 공고는 6개 플랫폼에 없어 유료 예약이 필요해요.</p>
       <p>11/30 07:40 강남맛집 삼해집 영등포점(#2362827) 당첨 알림톡이 왔어요. 마이페이지 '선정된 캠페인'이 5건으로 늘고 캠페인 페이지에 '리뷰 등록하기'가 생겼어요. 11/26에 미선정으로 봤던 건 발표 반영이 늦었던 것이라 바로잡고 당첨 8곳으로 넣었어요. 제공은 4만원 체험권(2인 기준)이고 일~목 12~21시만 체험할 수 있어요(금·토 불가). 예약은 방문 2~3일 전 매장(010-6231-3355)에 전화로 해야 하고 당일은 안 돼요. 리뷰 마감은 12/16(수)이에요.</p>
@@ -631,7 +639,7 @@ select.fld-in{
       <p>11/22~23 정리: 포블로그 2건(양키스그릴 문래점·신.주.옥.미 분당금곡점)은 발표 전 신청 취소, 리뷰노트 2건(수내닭꼬치 까치산역점·역전소금구이)은 미선정으로 뺐어요.</p>
       <p>레뷰 11/27 확인: 신청중 5건을 모두 달력에 넣었어요 — 땅끝마을·스테이윤슬·만석동철판집 영등포점 B는 발표 11/30, 속초 두 호텔은 12/01, 체스터톤스경주는 12/03이에요. 이날 발표된 강서 케이펍(66명 지원·10명 모집)과 영등포 산로(306명 지원·25명 모집)는 미선정이라 뺐어요.</p>
       <p>레뷰 신청중 4건의 조건은 땅끝마을 7만원 상당 회 1접시(노량진 수산시장·매일 09~21시·1일 전 예약), 전주한옥 스테이윤슬 1박 숙박권+2인 조식(월~목 입실·3일 전 예약), 만석동철판집 영등포점 B 2인 세트메뉴+후식(일~목 12~21시·2일 전 예약), 속초 두 호텔 숙박권+조식(일~목 체크인·가족 단위 필수·3일 전 예약)이에요.</p>
-      <p class="meta">기준 2026-11-30(월) 07:45 · 캠페인 정보는 각 플랫폼 공고 기준</p>
+      <p class="meta">기준 2026-11-30(월) 14:05 · 캠페인 정보는 각 플랫폼 공고 기준</p>
       <p class="tip"><span aria-hidden="true">📲</span><span>아이폰 사파리에서 <b>공유 → 홈 화면에 추가</b>를 누르면 앱처럼 열려요.</span></p>
     </footer>
   </main>
@@ -676,7 +684,8 @@ select.fld-in{
       {
         date: '2026-12-11', emoji: '🍤', name: '교동전선생 여의도에스트래뉴점', platform: '강남맛집',
         benefit: '5만원 체험권(2인 기준)', hours: '체험 17:00~19:00 고정 · 메뉴 택1(간장새우·한돈수육·문어초회·통삼겹김치찜) · 방문 2~3일 전 예약 필수, 당일 불가',
-        possible: '11/26(목)부터 아무 날 (2~3일 전 예약)', phones: ['0507-1365-4043'],
+        visit: '12/1(화) 17:30 · 2명 · 방문 예약 확정',
+        possible: '12/1(화) 17:30 예약 확정 · 그 외 12/2(수)~12/5(토) (2~3일 전 예약)', phones: ['0507-1365-4043'],
         place: '서울 영등포구 국제금융로2길 37 (여의도동 26) · 여의도역 3번 출구 79m',
         url: 'https://xn--939au0g4vj8sq.net/cp/?id=2358740&guide=1'
       },
@@ -700,6 +709,17 @@ select.fld-in{
         possible: '11/24(화)부터 아무 날', phones: ['010-7458-7719'],
         place: '서울 영등포구 여의나루로 113 (여의도동) 2층 201·220·221호',
         url: 'https://www.reviewnote.co.kr/campaigns/1540210'
+      }
+    ],
+    /* 확정된 방문 예약 (날짜·시간·인원만 공개, 개인 연락처는 넣지 않음) */
+    visits: [
+      {
+        date: '2026-12-01', time: '17:30', emoji: '🍤', name: '교동전선생 여의도에스트래뉴점',
+        platform: '강남맛집', party: '2명',
+        benefit: '5만원 체험권(2인 기준) · 메뉴 택1(간장새우·한돈수육·문어초회·통삼겹김치찜)',
+        place: '서울 영등포구 국제금융로2길 37 (여의도동 26) · 여의도역 3번 출구 79m',
+        note: '리뷰 마감 12/11(금) · 사진 15장 이상(동영상 포함)·1,000자 이상·스폰서 배너 본문 최상단',
+        url: 'https://xn--939au0g4vj8sq.net/cp/?id=2358740&guide=1'
       }
     ],
     announcements: [
@@ -849,6 +869,10 @@ select.fld-in{
   DATA.deadlines.forEach(function (d) {
     (deadMap[d.date] = deadMap[d.date] || []).push(d);
   });
+  var visMap = {};
+  (DATA.visits || []).forEach(function (v) {
+    (visMap[v.date] = visMap[v.date] || []).push(v);
+  });
 
   var annDates = DATA.announcements.map(function (g) { return g.date; }).sort();
   var deadDates = Object.keys(deadMap).sort();
@@ -858,6 +882,19 @@ select.fld-in{
   var selected = null;  /* 'YYYY-MM-DD' */
 
   /* ---------------- summary ---------------- */
+  function renderHeroVisit() {
+    var el = nEl('heroVisit');
+    if (!el) return;
+    var list = (DATA.visits || []).filter(function (v) { return diffFromToday(v.date) >= 0; })
+      .sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+    var v = list[0];
+    if (!v) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<span class="hv-emoji" aria-hidden="true">' + v.emoji + '</span>' +
+      '<span><b>' + (diffFromToday(v.date) === 0 ? '오늘 ' : '') + shortLabel(v.date) + ' ' + v.time + ' ' + v.name + '</b> 방문 예약 확정 · ' + v.party +
+      (v.note ? '<small>' + v.note + '</small>' : '') + '</span>';
+  }
+
   function renderSummary() {
     nEl('todayPill').textContent = '오늘 ' + (today.getMonth() + 1) + '/' + pad2(today.getDate()) + ' (' + WD[today.getDay()] + ')';
 
@@ -905,6 +942,7 @@ select.fld-in{
     var k = keyOf(d);
     var ann = annMap[k];
     var dead = deadMap[k] || [];
+    var vis = visMap[k] || [];
     var annCount = ann ? ann.items.length : 0;
     var deadCount = dead.length;
     var showAnn = annCount > 0 && filter !== 'red';
@@ -915,13 +953,16 @@ select.fld-in{
     if (k === selected) cls.push('is-sel');
     if (showAnn) cls.push('has-ann');
     if (showDead) cls.push('has-dead');
-    if ((filter === 'red' && !deadCount) || (filter === 'blue' && !annCount)) cls.push('is-dim');
+    if (vis.length) cls.push('has-visit');
+    if ((filter === 'red' && !deadCount && !vis.length) || (filter === 'blue' && !annCount)) cls.push('is-dim');
 
     var labels = [];
+    if (vis.length) labels.push('방문 예약 ' + vis.map(function (v) { return v.time; }).join(', '));
     if (annCount) labels.push('발표 ' + annCount + '건');
     if (deadCount) labels.push('리뷰 마감 ' + deadCount + '곳');
 
     var badges = '';
+    if (vis.length) badges += '<span class="b b-visit">방문</span>';
     if (showAnn) badges += '<span class="b b-ann"><i></i>' + annCount + '</span>';
     if (showDead) badges += '<span class="b b-dead"><i></i>' + deadCount + '</span>';
     if (!badges && k === keyOf(today)) badges = '<span class="today-tag">오늘</span>';
@@ -957,19 +998,21 @@ select.fld-in{
 
   function monthSub(y, m) {
     var prefix = y + '-' + pad2(m) + '-';
+    var vCount = (DATA.visits || []).filter(function (v) { return v.date.indexOf(prefix) === 0; }).length;
+    var vPart = vCount ? ' · 방문 ' + vCount + '건' : '';
     if (filter === 'red') {
       var c = DATA.deadlines.filter(function (d) { return d.date.indexOf(prefix) === 0; }).length;
-      return '리뷰 마감 ' + c + '곳';
+      return '리뷰 마감 ' + c + '곳' + vPart;
     }
     if (filter === 'blue') {
       var days = annDates.filter(function (k) { return k.indexOf(prefix) === 0; });
       var cnt = days.reduce(function (a, k) { return a + annMap[k].items.length; }, 0);
-      return '발표 확인 ' + days.length + '일 · ' + cnt + '건';
+      return '발표 확인 ' + days.length + '일 · ' + cnt + '건' + vPart;
     }
     if (m === 11) {
-      return '발표 확인 ' + annDates.length + '일 · ' + annTotal + '건';
+      return '발표 확인 ' + annDates.length + '일 · ' + annTotal + '건' + vPart;
     }
-    return '리뷰 마감 ' + DATA.deadlines.length + '곳';
+    return '리뷰 마감 ' + DATA.deadlines.length + '곳' + vPart;
   }
 
   /* ---------------- detail ---------------- */
@@ -995,6 +1038,39 @@ select.fld-in{
     '</div>';
   }
 
+  function visitCard(v) {
+    return '<article class="dead">' +
+      '<div class="dead-head">' +
+        '<span class="dead-emoji" aria-hidden="true">' + v.emoji + '</span>' +
+        '<div class="dead-title">' +
+          '<div class="dead-name">' + v.name + '</div>' +
+          '<div class="dead-sub">' + v.platform +
+            '<span>·</span><span>방문 예약 ' + v.time + '</span>' +
+            '<span class="dday">' + dday(v.date) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<dl class="kv">' +
+        '<div><dt>예약</dt><dd>' + shortLabel(v.date) + ' ' + v.time + ' · ' + v.party + ' · 예약 확정</dd></div>' +
+        (v.benefit ? '<div><dt>제공 내역</dt><dd>' + v.benefit + '</dd></div>' : '') +
+        (v.place ? '<div><dt>위치</dt><dd>' + v.place + '</dd></div>' : '') +
+        (v.note ? '<div><dt>미션</dt><dd>' + v.note + '</dd></div>' : '') +
+      '</dl>' +
+      '<div class="acts">' +
+        '<a class="btn btn-primary" href="' + v.url + '" target="_blank" rel="noopener">캠페인 바로가기 ↗</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function visitBlock(k) {
+    var vis = visMap[k] || [];
+    return '<div class="dsec">' +
+      '<div class="dsec-head"><i class="dot dot-accent"></i><span>방문 예약</span>' +
+        '<span class="dsec-count">' + vis.length + '건</span></div>' +
+      vis.map(visitCard).join('') +
+    '</div>';
+  }
+
   function deadCard(d) {
     var dd = dday(d.date);
     var past = diffFromToday(d.date) < 0;
@@ -1017,6 +1093,7 @@ select.fld-in{
       '<dl class="kv">' +
         '<div><dt>제공 내역</dt><dd>' + d.benefit + '</dd></div>' +
         '<div><dt>방문 가능</dt><dd>' + d.hours + '</dd></div>' +
+        (d.visit ? '<div><dt>방문 예약</dt><dd>' + d.visit + '</dd></div>' : '') +
         '<div><dt>이번 주 가능일</dt><dd>' + d.possible + '</dd></div>' +
         (d.place ? '<div><dt>위치</dt><dd>' + d.place + '</dd></div>' : '') +
         (d.invite ? '<div><dt>초대권</dt><dd><a href="' + d.invite + '" target="_blank" rel="noopener">초대권·예약 안내 열기 ↗</a></dd></div>' : '') +
@@ -1033,9 +1110,12 @@ select.fld-in{
   function detailHTML(k) {
     var g = annMap[k];
     var dead = deadMap[k] || [];
+    var vis = visMap[k] || [];
     var showAnn = g && filter !== 'red';
     var showDead = dead.length > 0 && filter !== 'blue';
+    var showVis = vis.length > 0;
     var meta = [];
+    if (showVis) meta.push('방문 예약 ' + vis[0].time + ' · ' + vis[0].party);
     if (showAnn) meta.push('발표 확인 ' + g.time + ' · ' + g.items.length + '건');
     if (showDead) meta.push('리뷰 마감 · ' + dday(k));
     if (!meta.length) meta.push('일정 없음');
@@ -1045,11 +1125,12 @@ select.fld-in{
       '<button type="button" class="dclose" aria-label="닫기">✕</button>' +
     '</div>';
 
+    if (showVis) html += visitBlock(k);
     if (showAnn) html += annBlock(g);
     if (showDead) {
       html += '<div class="dsec">' + dead.map(deadCard).join('') + '</div>';
     }
-    if (!showAnn && !showDead) {
+    if (!showAnn && !showDead && !showVis) {
       html += '<div class="empty"><strong>이 날은 일정이 없어요</strong>다른 날짜를 눌러보세요.</div>';
     }
     return html;
@@ -1136,6 +1217,7 @@ select.fld-in{
   }
 
   function renderAll() {
+    renderHeroVisit();
     renderSummary();
     renderMonths();
     renderFilterList();
