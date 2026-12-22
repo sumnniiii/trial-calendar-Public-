@@ -1387,7 +1387,8 @@ select.fld-in{
     ['포블로그', 'msssrx7372'],
     ['리뷰노트', '나숨'],
     ['레뷰', '나숨'],
-    ['서울오빠', '나숨']
+    ['서울오빠', '나숨'],
+    ['미블', '나숨']
   ];
 
   var smsSection = nEl('smsSender');
@@ -1523,6 +1524,13 @@ select.fld-in{
       if (!d) return;
       smsNameEl.value = d.name;
       smsPlatEl.value = d.platform;
+      if (!smsPlatEl.value && d.platform) {
+        var opt = document.createElement('option');
+        opt.value = d.platform;
+        opt.textContent = d.platform;
+        smsPlatEl.appendChild(opt);
+        smsPlatEl.value = d.platform;
+      }
       if (!smsPlatEl.value) smsPlatEl.value = '디너의여왕';
       smsNickEl.value = smsNickOf(smsPlatEl.value);
       smsPhoneEl.value = (d.phones && d.phones[0]) ? d.phones[0] : '';
